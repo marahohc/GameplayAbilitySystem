@@ -34,6 +34,7 @@ private:
 	void Move(const FInputActionValue& InputActionValue);
 	
 	void CursurTrace();
+	
 	TScriptInterface<IEnemyInterface> LastActor;
 	TScriptInterface<IEnemyInterface> ThisActor;
 };
