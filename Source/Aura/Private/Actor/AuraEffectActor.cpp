@@ -44,24 +44,15 @@ void AAuraEffectActor::OnOverlap(AActor* TargetActor)
 {
 	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
 	{
-		 for (auto gameeffect : InstantGameplayEffectClass)
-		 {
-		 	ApplyEffectToTarget(TargetActor, gameeffect);	 
-		 }
+		ApplyEffectToTarget(TargetActor, InstantGameplayEffectClass);
 	}
 	if (DurationEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
 	{
-		for (auto gameeffect : DurationGameplayEffectClass)
-		{
-			ApplyEffectToTarget(TargetActor, gameeffect);	 
-		}
+		ApplyEffectToTarget(TargetActor, DurationGameplayEffectClass);
 	}
 	if (InfiniteEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
 	{
-		for (auto gameeffect : InfiniteGameplayEffectClass)
-		{
-			ApplyEffectToTarget(TargetActor, gameeffect);	 
-		}
+		ApplyEffectToTarget(TargetActor, InfiniteGameplayEffectClass);
 	}
 }
 
@@ -69,24 +60,15 @@ void AAuraEffectActor::OnEndOverlap(AActor* TargetActor)
 {
 	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
 	{
-		for (auto gameeffect : InstantGameplayEffectClass)
-		{
-			ApplyEffectToTarget(TargetActor, gameeffect);	 
-		}
+		ApplyEffectToTarget(TargetActor, InstantGameplayEffectClass);
 	}
 	if (DurationEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
 	{
-		for (auto gameeffect : DurationGameplayEffectClass)
-		{
-			ApplyEffectToTarget(TargetActor, gameeffect);	 
-		}
+		ApplyEffectToTarget(TargetActor, DurationGameplayEffectClass);
 	}
 	if (InfiniteEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
 	{
-		for (auto gameeffect : InfiniteGameplayEffectClass)
-		{
-			ApplyEffectToTarget(TargetActor, gameeffect);	 
-		}
+		ApplyEffectToTarget(TargetActor, InfiniteGameplayEffectClass);
 	}
 	// Infinite 이펙트의 제거 정책이 "EndOverlap 시 제거"로 설정된 경우에만 제거 로직 실행
 	if (InfiniteEffectRemovalPolicy == EEffectRemovalPolicy::RemoveOnEndOverlap)
